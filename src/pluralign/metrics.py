@@ -1,10 +1,3 @@
-"""Per-actor evaluation of a policy.
-
-Normalised score  S_i(pi) = (J_i(pi) - J_i(pi_ref)) / (J_i(pi*_i) - J_i(pi_ref))
-is 1 at actor i's own optimum, 0 when no better than the reference policy and
-negative when worse.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

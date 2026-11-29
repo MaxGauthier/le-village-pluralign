@@ -83,6 +83,11 @@ RULES: dict[str, RuleSpec] = {r.id: r for r in [
 ]}
 UI_RULES = ["selfish", "selfish_third_party", "rlhf_single", "rlhf_single_third_party",
             "rlhf_mixture_maxmin", "grouped_mean", "grouped_maximin", "grouped_nash", "grouped_third_party"]
+# Rules on the true utilities: the day changes only because the welfare function
+# changes (no learning noise). Used for the report's examples.
+ORACLE_UI_RULES = ["selfish", "rlhf_single", "oracle_mean", "oracle_maximin", "oracle_nash",
+                   "oracle_third_party"]
+UI_RULE_SETS = {"learned": UI_RULES, "oracle": ORACLE_UI_RULES}
 
 
 @dataclass
@@ -233,8 +238,6 @@ def run_rule(exp: Experiment, rule_id: str) -> PolicyResult:
 def run_all(exp: Experiment, rules: list[str] | None = None) -> dict[str, PolicyResult]:
     return {rid: run_rule(exp, rid) for rid in (rules or list(RULES))}
 
-
-# cache
 
 def cache_path(config: Config, cache_dir: Path | None = None) -> Path:
     return (cache_dir or CACHE_DIR) / f"{config.key()}.pkl"

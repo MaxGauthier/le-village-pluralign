@@ -133,8 +133,6 @@ class Nash(Welfare):
         return float(phi), grad_xi
 
 
-# --- helpers -------------------------------------------------------------------
-
 @dataclass
 class WelfareResult:
     policy: np.ndarray         # (S, A)
@@ -196,8 +194,6 @@ def policy_from_occupancy(mdp: TabularMDP, d: np.ndarray, pi_ref: np.ndarray) ->
     mass = d.sum(axis=1, keepdims=True)
     return np.divide(d, mass, out=pi_ref.copy(), where=mass > 1e-12)
 
-
-# --- optimisation --------------------------------------------------------------
 
 def optimize_welfare(mdp: TabularMDP, group_rewards: np.ndarray, welfare: Welfare, beta: float,
                      pi_ref: np.ndarray | None = None, max_iter: int = 300, tol: float = 1e-9,

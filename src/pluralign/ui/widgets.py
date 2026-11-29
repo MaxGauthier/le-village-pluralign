@@ -24,6 +24,11 @@ WHITE = (255, 255, 255)
 _FONTS: dict[tuple[int, bool], pygame.font.Font] = {}
 
 
+def reset_font_cache():
+    """Fonts die with pygame.quit(): forget them when pygame is initialised again."""
+    _FONTS.clear()
+
+
 def font(size: int = 13, bold: bool = False) -> pygame.font.Font:
     key = (size, bold)
     if key not in _FONTS:
