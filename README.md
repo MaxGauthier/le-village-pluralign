@@ -34,8 +34,6 @@ Interactive village (pygame): play the robot's day by hand or let it follow a ru
 python -c "from pluralign.ui.app import main; main()"
 ```
 
-Keys: `1`–`8` take an action, `space` runs one agent step, `return` plays the day, `w` plays the week, `n` starts a new day.
-
 Experiments:
 
 ```bash
